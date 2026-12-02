@@ -1,0 +1,20 @@
+name: CommandShield
+version: '${version}'
+main: cn.orwoe.commandshield.CommandShieldPlugin
+api-version: '26.2'
+description: Blocks player commands that may expose server information.
+authors: [FrostCraft]
+commands:
+  commandshield:
+    description: CommandShield administration command.
+    usage: /commandshield reload
+    permission: commandshield.admin
+permissions:
+  commandshield.admin:
+    description: Allows reloading CommandShield.
+    default: op
+    children:
+      commandshield.bypass: true
+  commandshield.bypass:
+    description: Allows using commands blocked by CommandShield.
+    default: op
