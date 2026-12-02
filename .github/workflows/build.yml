@@ -2,8 +2,13 @@ name: Build plugin
 
 on:
   push:
+    branches: [main]
+    tags: ['v*']
   pull_request:
   workflow_dispatch:
+
+permissions:
+  contents: write
 
 jobs:
   build:
@@ -17,10 +22,26 @@ jobs:
       - uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: current
-      - name: Build
+      - name: Build and test
         run: gradle clean test build
       - name: Upload plugin JAR
         uses: actions/upload-artifact@v4
         with:
           name: CommandShield
           path: build/libs/CommandShield-*.jar
+
+  release:
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: build
+    runs-on: ubuntu-latest
+    steps:
+      - name: Download plugin JAR
+        uses: actions/download-artifact@v4
+        with:
+          name: CommandShield
+          path: release
+      - name: Publish GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          files: release/CommandShield-*.jar
+          generate_release_notes: true
