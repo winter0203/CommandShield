@@ -1,0 +1,46 @@
+# Commands are matched by their root label. Namespace prefixes are ignored
+# for blocked-commands, so "plugins" also blocks "bukkit:plugins".
+# Add custom plugin commands here when they expose server/plugin details.
+blocked-commands:
+  - plugins
+  - pl
+  - version
+  - ver
+  - about
+  - icanhasbukkit
+  - help
+  - '?'
+  - list
+  - seed
+  - paper
+  - purpur
+  - spigot
+  - spark
+  - timings
+  - tps
+  - mspt
+  - gc
+  - memory
+  - mem
+  - lag
+  - uptime
+  - server
+  - servers
+  - velocity
+  - bungee
+  - geyser
+  - floodgate
+  - viaversion
+
+# Optional: block every command belonging to a namespace.
+# Example: [bukkit] blocks /bukkit:plugins, /bukkit:help, etc.
+blocked-namespaces: []
+
+# Hide blocked command roots from the command tree and tab suggestions.
+hide-from-tab-completion: true
+
+# Message shown when a player attempts to use a blocked command.
+blocked-message: '&c该指令不可用。'
+
+# Write blocked command attempts to the server console (command arguments are not logged).
+log-blocked-commands: false
